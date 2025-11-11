@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h4 class="mt-4 text-center">System Monitoring Dashboard</h>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    CPU Usage
+                </div>
+                <div class="card-body">
+                    <p class="card-title">Current cpu usage {{ cpu_percent }}%.</p>
+                    <div class="graph-container">
+                        <img src="data:image/png;base64,{{ cpu_plot}}" }" class="img_class" alt="CPU Usage Chart">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    Memory Usage
+                </div>
+                <div class="card-body">
+                    <p class="card-title">Current Usage {{ memory_used }} GB / {{ memory_total }} GB ({{ memory_percent }}%).</p>
+                    <div class="graph-container">
+                        <img src="data:image/png;base64,{{ mem_plot }}" }" class="img_class" alt="Memory Usage Chart">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4"> 
+                <div class="card-header">
+                    Disk Usage
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">{{ disk_used }} GB / {{ disk_total }} GB ({{ disk_percent }}%)</h6>
+                    <div class="graph-container">
+                        <img src="data:image/png;base64,{{ disk_usage_plot }}" }" class="img_class" alt="CPU Usage Chart">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <h5>System Start up: {{ boot_time }}</h5>
+        </div>
+    </div>
+    <!-- A simple auto-refresh for demonstration (not true real-time) -->
+    <!-- meta http-equiv="refresh" content="20" -->
+</div>
+{% endblock %}

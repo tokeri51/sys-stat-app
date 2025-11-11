@@ -1,0 +1,8 @@
+pathlib
+pandas  
+matplotlib
+psutil
+uvicorn
+fastapi
+jinja2
+
